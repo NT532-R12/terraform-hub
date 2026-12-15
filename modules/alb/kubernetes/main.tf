@@ -5,6 +5,7 @@ resource "aws_lb" "this" {
   name               = var.name
   load_balancer_type = "application"
   internal           = false
+  idle_timeout       = 300
 
   subnets         = var.subnet_ids
   security_groups = [var.alb_sg_id]
